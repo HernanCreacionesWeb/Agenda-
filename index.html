@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Semanal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            width: 95%;
+            max-width: 1200px;
+            overflow: hidden;
+        }
+        
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            font-style: italic;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+        
+        .week-container {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .day {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px;
+            border-right: 1px solid #eee;
+        }
+        
+        .day:last-child {
+            border-right: none;
+        }
+        
+        .day-title {
+            background: #ecf0f1;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .activity {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            color: white;
+            font-size: 14px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        
+        .activity-time {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .penal2 { background: linear-gradient(to right, #fe0000, #f20f0f); }
+        .penal1 { background: linear-gradient(to right, #e67e22, #d35400); }
+        .constitucional { background: linear-gradient(to right, #3498db, #2980b9); }
+        .ponencia { background: linear-gradient(to right, #887d8c, #8e44ad); }
+        .correr { background: linear-gradient(to right, #1abc9c, #16a085); }
+        .funcional { background: linear-gradient(to right, #34495e, #2c3e50); }
+        .obligaciones { background: linear-gradient(to right, #f1c40f, #f39c12); }
+        .consumidor { background: linear-gradient(to right, #2ecc71, #27ae60); }
+        .finanzas { background: linear-gradient(to right, #e84393, #d63031); }
+        .astrofisica { background: linear-gradient(to right, #199a0b, #d99af1); }
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 15px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            margin-right: 8px;
+        }
+        
+        .weekend-note {
+            text-align: center;
+            padding: 10px;
+            font-style: italic;
+            color: #7f8c8d;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .day {
+                min-width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Agenda Semanal - Horario</h1>
+            <div class="subtitle">Gonza segundo semestre</div>
+        </header>
+        
+        <div class="week-container">
+            <!-- Lunes -->
+            <div class="day">
+                <div class="day-title">Lunes</div>
+                <div class="activity penal2">
+                    <span class="activity-time">8:00 - 9:10</span>
+                    Penal 2
+                </div>
+                <div class="activity funcional">
+                    <span class="activity-time">9:10 - 11:00</span>
+                    Funcional
+                </div>
+                <div class="activity consumidor">
+                    <span class="activity-time">11:10 - 15:30</span>
+                    Consumidor
+                </div>
+            </div>
+            
+            <!-- Martes -->
+            <div class="day">
+                <div class="day-title">Martes</div>
+                <div class="activity correr">
+                    <span class="activity-time">8:00 - 9:30</span>
+                    Correr
+                </div>
+                <div class="activity finanzas">
+                    <span class="activity-time">9:50 - 12:00</span>
+                    Finanzas
+                </div>
+                <div class="activity obligaciones">
+                    <span class="activity-time">12:00 - 14:45</span>
+                    Obligaciones
+                </div>
+            </div>
+            
+            <!-- Miércoles -->
+            <div class="day">
+                <div class="day-title">Miércoles</div>
+                <div class="activity penal2">
+                    <span class="activity-time">8:00 - 9:10</span>
+                    Penal 2
+                </div>
+                <div class="activity funcional">
+                    <span class="activity-time">9:10 - 11:00</span>
+                    Funcional
+                </div>
+                <div class="activity finanzas">
+                    <span class="activity-time">11:10 - 13:10</span>
+                    Finanzas
+                </div>
+                <div class="activity consumidor">
+                    <span class="activity-time">13:10 - 14:45</span>
+                    Consumidor
+                </div>
+            </div>
+            
+            <!-- Jueves -->
+            <div class="day">
+                <div class="day-title">Jueves</div>
+                <div class="activity correr">
+                    <span class="activity-time">8:00 - 9:30</span>
+                    Correr
+                </div>
+                <div class="activity consumidor">
+                    <span class="activity-time">9:50 - 12:00</span>
+                    Consumidor
+                </div>
+                <div class="activity obligaciones">
+                    <span class="activity-time">12:00 - 14:45</span>
+                    Obligaciones
+                </div>
+                <div class="activity penal2">
+                    <span class="activity-time">14:45 - 16:15</span>
+                    Penal 2
+                </div>
+            </div>
+            
+            <!-- Viernes -->
+            <div class="day">
+                <div class="day-title">Viernes</div>
+                <div class="activity ponencia">
+                    <span class="activity-time">Ponencia</span>
+                    Ponencia
+                </div>
+                <div class="activity constitucional">
+                    <span class="activity-time">Constitucional</span>
+                    Constitucional
+                </div>
+                <div class="activity correr">
+                    <span class="activity-time">Correr</span>
+                    Correr
+                </div>
+                <div class="activity penal1">
+                    <span class="activity-time">Penal1</span>
+                    Penal 1
+                </div>
+                <div class="activity astrofisica">
+                    <span class="activity-time">Astrofísica</span>
+                    Astrofísica
+                </div>
+            </div>
+            
+            <!-- Sábado -->
+            <div class="day">
+                <div class="day-title">Sábado</div>
+                <div class="activity ponencia">
+                    <span class="activity-time">Mañana</span>
+                    Ponencia
+                </div>
+                <div class="activity constitucional">
+                    <span class="activity-time">Mañana</span>
+                    Constitucional
+                </div>
+                <div class="activity correr">
+                    <span class="activity-time">Mañana</span>
+                    Correr
+                </div>
+                <div class="activity penal1">
+                    <span class="activity-time">Mañana</span>
+                    Penal 1
+                </div>
+                <div class="activity astrofisica">
+                    <span class="activity-time">Mañana</span>
+                    Astrofísica
+                </div>
+            </div>
+        </div>
+        
+        <div class="weekend-note">
+            Las actividades de viernes y sábado no tienen horario fijo, se muestran con distribución equitativa.
+        </div>
+          <div class="weekend-note">
+            Cronograma a Corto plazo. El objetivo es ponerme al día con el semestre.
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color penal2"></div>
+                <span>Penal 2</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color penal1"></div>
+                <span>Penal 1</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color constitucional"></div>
+                <span>Constitucional</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color ponencia"></div>
+                <span>Ponencia</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color correr"></div>
+                <span>Correr</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color funcional"></div>
+                <span>Funcional</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color obligaciones"></div>
+                <span>Obligaciones</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color consumidor"></div>
+                <span>Consumidor</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color finanzas"></div>
+                <span>Finanzas</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color astrofisica"></div>
+                <span>Astrofísica</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
